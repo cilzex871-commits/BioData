@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Biodata Diri</title>
+
+  <style>
+    *{
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body{
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #1d2671, #c33764);
+      overflow: hidden;
+    }
+
+    .container{
+      text-align: center;
+    }
+
+    button{
+      padding: 15px 35px;
+      border: none;
+      border-radius: 12px;
+      background: white;
+      color: #c33764;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    button:hover{
+      transform: scale(1.05);
+    }
+
+    .card{
+      width: 350px;
+      background: white;
+      margin-top: 20px;
+      border-radius: 20px;
+      padding: 25px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+
+      opacity: 0;
+      transform: translateY(30px);
+      transition: 0.5s;
+
+      display: none;
+    }
+
+    .card.show{
+      display: block;
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .profile img{
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid #c33764;
+      margin-bottom: 10px;
+    }
+
+    .profile h1{
+      color: #333;
+      margin-bottom: 5px;
+    }
+
+    .profile p{
+      color: gray;
+      margin-bottom: 20px;
+    }
+
+    .bio{
+      text-align: left;
+    }
+
+    .bio p{
+      margin: 10px 0;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #ddd;
+    }
+
+    .bio span{
+      font-weight: bold;
+      color: #c33764;
+    }
+
+  </style>
+</head>
+<body>
+
+  <div class="container">
+
+    <button onclick="munculBiodata()">
+      Lihat Biodata
+    </button>
+
+    <div class="card" id="card">
+
+      <div class="profile">
+        <img src="https://i.imgur.com/6VBx3io.png" alt="Foto">
+        <h1>Adam Ezra</h1>
+        <p>Pelajar & Gamer</p>
+      </div>
+
+      <div class="bio">
+        <p><span>Umur:</span> 16 Tahun</p>
+        <p><span>Sekolah:</span> SMA Negeri 1 Nganjuk</p>
+        <p><span>Hobi:</span> Gaming </p>
+        <p><span>Game Favorit:</span> Roblox</p>
+        <p><span>Cita-cita:</span> Programmer</p>
+      </div>
+
+    </div>
+
+  </div>
+
+  <script>
+    function munculBiodata(){
+      const card = document.getElementById("card");
+
+      if(card.classList.contains("show")){
+        card.classList.remove("show");
+
+        setTimeout(() => {
+          card.style.display = "none";
+        }, 500);
+
+      } else {
+        card.style.display = "block";
+
+        setTimeout(() => {
+          card.classList.add("show");
+        }, 10);
+      }
+    }
+  </script>
+
+</body>
+</html>
